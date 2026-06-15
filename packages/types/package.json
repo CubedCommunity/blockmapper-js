@@ -1,0 +1,9 @@
+{
+    "name": "@cubedcommunity/types",
+    "version": "1.0.0",
+    "description": "Common types",
+    "types": "./index.d.ts",
+    "dependencies": {
+        "@cubedcommunity/nbt": "file:../nbt"
+    }
+}
