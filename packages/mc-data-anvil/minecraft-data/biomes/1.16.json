@@ -1,0 +1,555 @@
+[
+  {
+    "id": 0,
+    "name": "ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Ocean"
+  },
+  {
+    "id": 1,
+    "name": "plains",
+    "category": "plains",
+    "dimension": "overworld",
+    "displayName": "Plains"
+  },
+  {
+    "id": 2,
+    "name": "desert",
+    "category": "desert",
+    "dimension": "overworld",
+    "displayName": "Desert"
+  },
+  {
+    "id": 3,
+    "name": "mountains",
+    "category": "extreme_hills",
+    "dimension": "overworld",
+    "displayName": "Mountains"
+  },
+  {
+    "id": 4,
+    "name": "forest",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Forest"
+  },
+  {
+    "id": 5,
+    "name": "taiga",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Taiga"
+  },
+  {
+    "id": 6,
+    "name": "swamp",
+    "category": "swamp",
+    "dimension": "overworld",
+    "displayName": "Swamp"
+  },
+  {
+    "id": 7,
+    "name": "river",
+    "category": "river",
+    "dimension": "overworld",
+    "displayName": "River"
+  },
+  {
+    "id": 8,
+    "name": "nether_wastes",
+    "category": "nether",
+    "dimension": "nether",
+    "displayName": "Nether Wastes"
+  },
+  {
+    "id": 9,
+    "name": "the_end",
+    "category": "the_end",
+    "dimension": "end",
+    "displayName": "The End"
+  },
+  {
+    "id": 10,
+    "name": "frozen_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Frozen Ocean"
+  },
+  {
+    "id": 11,
+    "name": "frozen_river",
+    "category": "river",
+    "dimension": "overworld",
+    "displayName": "Frozen River"
+  },
+  {
+    "id": 12,
+    "name": "snowy_tundra",
+    "category": "icy",
+    "dimension": "overworld",
+    "displayName": "Snowy Tundra"
+  },
+  {
+    "id": 13,
+    "name": "snowy_mountains",
+    "category": "icy",
+    "dimension": "overworld",
+    "displayName": "Snowy Mountains"
+  },
+  {
+    "id": 14,
+    "name": "mushroom_fields",
+    "category": "mushroom",
+    "dimension": "overworld",
+    "displayName": "Mushroom Fields"
+  },
+  {
+    "id": 15,
+    "name": "mushroom_field_shore",
+    "category": "mushroom",
+    "dimension": "overworld",
+    "displayName": "Mushroom Fields Shore"
+  },
+  {
+    "id": 16,
+    "name": "beach",
+    "category": "beach",
+    "dimension": "overworld",
+    "displayName": "Beach"
+  },
+  {
+    "id": 17,
+    "name": "desert_hills",
+    "category": "desert",
+    "dimension": "overworld",
+    "displayName": "Desert Hills"
+  },
+  {
+    "id": 18,
+    "name": "wooded_hills",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Wooded Hills"
+  },
+  {
+    "id": 19,
+    "name": "taiga_hills",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Taiga Hills"
+  },
+  {
+    "id": 20,
+    "name": "mountain_edge",
+    "category": "extreme_hills",
+    "dimension": "overworld",
+    "displayName": "Mountain Edge"
+  },
+  {
+    "id": 21,
+    "name": "jungle",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Jungle"
+  },
+  {
+    "id": 22,
+    "name": "jungle_hills",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Jungle Hills"
+  },
+  {
+    "id": 23,
+    "name": "jungle_edge",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Jungle Edge"
+  },
+  {
+    "id": 24,
+    "name": "deep_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Deep Ocean"
+  },
+  {
+    "id": 25,
+    "name": "stone_shore",
+    "category": "none",
+    "dimension": "overworld",
+    "displayName": "Stone Shore"
+  },
+  {
+    "id": 26,
+    "name": "snowy_beach",
+    "category": "beach",
+    "dimension": "overworld",
+    "displayName": "Snowy Beach"
+  },
+  {
+    "id": 27,
+    "name": "birch_forest",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Birch Forest"
+  },
+  {
+    "id": 28,
+    "name": "birch_forest_hills",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Birch Forest Hills"
+  },
+  {
+    "id": 29,
+    "name": "dark_forest",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Dark Forest"
+  },
+  {
+    "id": 30,
+    "name": "snowy_taiga",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Snowy Taiga"
+  },
+  {
+    "id": 31,
+    "name": "snowy_taiga_hills",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Snowy Taiga Hills"
+  },
+  {
+    "id": 32,
+    "name": "giant_tree_taiga",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Giant Tree Taiga"
+  },
+  {
+    "id": 33,
+    "name": "giant_tree_taiga_hills",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Giant Tree Taiga Hills"
+  },
+  {
+    "id": 34,
+    "name": "wooded_mountains",
+    "category": "extreme_hills",
+    "dimension": "overworld",
+    "displayName": "Wooded Mountains"
+  },
+  {
+    "id": 35,
+    "name": "savanna",
+    "category": "savanna",
+    "dimension": "overworld",
+    "displayName": "Savanna"
+  },
+  {
+    "id": 36,
+    "name": "savanna_plateau",
+    "category": "savanna",
+    "dimension": "overworld",
+    "displayName": "Savanna Plateau"
+  },
+  {
+    "id": 37,
+    "name": "badlands",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Badlands"
+  },
+  {
+    "id": 38,
+    "name": "wooded_badlands_plateau",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Wooded Badlands Plateau"
+  },
+  {
+    "id": 39,
+    "name": "badlands_plateau",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Badlands Plateau"
+  },
+  {
+    "id": 40,
+    "name": "small_end_islands",
+    "category": "the_end",
+    "dimension": "end",
+    "displayName": "Small End Islands"
+  },
+  {
+    "id": 41,
+    "name": "end_midlands",
+    "category": "the_end",
+    "dimension": "end",
+    "displayName": "End Midlands"
+  },
+  {
+    "id": 42,
+    "name": "end_highlands",
+    "category": "the_end",
+    "dimension": "end",
+    "displayName": "End Highlands"
+  },
+  {
+    "id": 43,
+    "name": "end_barrens",
+    "category": "the_end",
+    "dimension": "end",
+    "displayName": "End Barrens"
+  },
+  {
+    "id": 44,
+    "name": "warm_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Warm Ocean"
+  },
+  {
+    "id": 45,
+    "name": "lukewarm_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Lukewarm Ocean"
+  },
+  {
+    "id": 46,
+    "name": "cold_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Cold Ocean"
+  },
+  {
+    "id": 47,
+    "name": "deep_warm_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Deep Warm Ocean"
+  },
+  {
+    "id": 48,
+    "name": "deep_lukewarm_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Deep Lukewarm Ocean"
+  },
+  {
+    "id": 49,
+    "name": "deep_cold_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Deep Cold Ocean"
+  },
+  {
+    "id": 50,
+    "name": "deep_frozen_ocean",
+    "category": "ocean",
+    "dimension": "overworld",
+    "displayName": "Deep Frozen Ocean"
+  },
+  {
+    "id": 127,
+    "name": "the_void",
+    "category": "none",
+    "dimension": "end",
+    "displayName": "the_void"
+  },
+  {
+    "id": 129,
+    "name": "sunflower_plains",
+    "category": "plains",
+    "dimension": "overworld",
+    "displayName": "Sunflower Plains"
+  },
+  {
+    "id": 130,
+    "name": "desert_lakes",
+    "category": "desert",
+    "dimension": "overworld",
+    "displayName": "Desert Lakes"
+  },
+  {
+    "id": 131,
+    "name": "gravelly_mountains",
+    "category": "extreme_hills",
+    "dimension": "overworld",
+    "displayName": "Gravelly Mountains"
+  },
+  {
+    "id": 132,
+    "name": "flower_forest",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Flower Forest"
+  },
+  {
+    "id": 133,
+    "name": "taiga_mountains",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Taiga Mountains"
+  },
+  {
+    "id": 134,
+    "name": "swamp_hills",
+    "category": "swamp",
+    "dimension": "overworld",
+    "displayName": "Swamp Hills"
+  },
+  {
+    "id": 140,
+    "name": "ice_spikes",
+    "category": "icy",
+    "dimension": "overworld",
+    "displayName": "Ice Spikes"
+  },
+  {
+    "id": 149,
+    "name": "modified_jungle",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Modified Jungle"
+  },
+  {
+    "id": 151,
+    "name": "modified_jungle_edge",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Modified Jungle Edge"
+  },
+  {
+    "id": 155,
+    "name": "tall_birch_forest",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Tall Birch Forest"
+  },
+  {
+    "id": 156,
+    "name": "tall_birch_hills",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Tall Birch Hills"
+  },
+  {
+    "id": 157,
+    "name": "dark_forest_hills",
+    "category": "forest",
+    "dimension": "overworld",
+    "displayName": "Dark Forest Hills"
+  },
+  {
+    "id": 158,
+    "name": "snowy_taiga_mountains",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Snowy Taiga Mountains"
+  },
+  {
+    "id": 160,
+    "name": "giant_spruce_taiga",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Giant Spruce Taiga"
+  },
+  {
+    "id": 161,
+    "name": "giant_spruce_taiga_hills",
+    "category": "taiga",
+    "dimension": "overworld",
+    "displayName": "Giant Spruce Taiga Hills"
+  },
+  {
+    "id": 162,
+    "name": "modified_gravelly_mountains",
+    "category": "extreme_hills",
+    "dimension": "overworld",
+    "displayName": "Gravelly Mountains+"
+  },
+  {
+    "id": 163,
+    "name": "shattered_savanna",
+    "category": "savanna",
+    "dimension": "overworld",
+    "displayName": "Shattered Savanna"
+  },
+  {
+    "id": 164,
+    "name": "shattered_savanna_plateau",
+    "category": "savanna",
+    "dimension": "overworld",
+    "displayName": "Shattered Savanna Plateau"
+  },
+  {
+    "id": 165,
+    "name": "eroded_badlands",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Eroded Badlands"
+  },
+  {
+    "id": 166,
+    "name": "modified_wooded_badlands_plateau",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Modified Wooded Badlands Plateau"
+  },
+  {
+    "id": 167,
+    "name": "modified_badlands_plateau",
+    "category": "mesa",
+    "dimension": "overworld",
+    "displayName": "Modified Badlands Plateau"
+  },
+  {
+    "id": 168,
+    "name": "bamboo_jungle",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Bamboo Jungle"
+  },
+  {
+    "id": 169,
+    "name": "bamboo_jungle_hills",
+    "category": "jungle",
+    "dimension": "overworld",
+    "displayName": "Bamboo Jungle Hills"
+  },
+  {
+    "id": 170,
+    "name": "soul_sand_valley",
+    "category": "nether",
+    "dimension": "nether",
+    "displayName": "Soul Sand Valley"
+  },
+  {
+    "id": 171,
+    "name": "crimson_forest",
+    "category": "nether",
+    "dimension": "nether",
+    "displayName": "Crimson Forest"
+  },
+  {
+    "id": 172,
+    "name": "warped_forest",
+    "category": "nether",
+    "dimension": "nether",
+    "displayName": "Warped Forest"
+  },
+  {
+    "id": 173,
+    "name": "basalt_deltas",
+    "category": "nether",
+    "dimension": "nether",
+    "displayName": "Basalt Deltas"
+  }
+]
