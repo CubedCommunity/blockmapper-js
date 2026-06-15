@@ -1,0 +1,20 @@
+{
+    "name": "@cubedcommunity/chunk",
+    "version": "1.0.0",
+    "description": "Chunk read/write adapter",
+    "main": "./src/index.ts",
+    "files": [
+        "/dist"
+    ],
+    "scripts": {
+        "build": "crossrm ./dist && tsc"
+    },
+    "dependencies": {
+        "@cubedcommunity/mc-data-anvil": "file:../mc-data-anvil"
+    },
+    "devDependencies": {
+        "@cubedcommunity/nbt": "file:../nbt",
+        "@cubedcommunity/types": "file:../types",
+        "crossrm": "^1.0.0"
+    }
+}
