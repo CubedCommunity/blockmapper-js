@@ -23,5 +23,5 @@
             "@cubedcommunity/types": ["./packages/types/*"],
         }
     },
-    "exclude": ["**/node_modules/*", "**/dist/*", "**/minecraft-data/*"]
+    "exclude": ["**/node_modules/*", "**/dist/*"]
 }
