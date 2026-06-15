@@ -1,7 +1,7 @@
 {
     "name": "@cubedcommunity/mc-data-anvil",
     "version": "3.65.0",
-    "description": "A slim version of @cubedcommunity/mc-data, providing only the data needed by @cubedcommunity modules.",
+    "description": "Provides minecraft data needed by @cubedcommunity packages.",
     "main": "./src/index.ts",
     "files": [
         "/dist"

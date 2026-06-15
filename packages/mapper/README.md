@@ -1,3 +1,3 @@
 # Cubed Mapper
 
-Processing layer for block mapper.
+Block/biome mapper for schematics and anvil regions.
