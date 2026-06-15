@@ -1,0 +1,21 @@
+{
+    "name": "@cubedcommunity/mapper",
+    "version": "1.0.0",
+    "description": "Block/biome mapper for schematics and anvil regions",
+    "main": "./src/index.ts",
+    "files": [
+        "/dist"
+    ],
+    "scripts": {
+        "build": "crossrm ./dist && tsc"
+    },
+    "devDependencies": {
+        "@cubedcommunity/chunk": "file:../chunk",
+        "@cubedcommunity/schematic": "file:../schematic",
+        "@cubedcommunity/types": "file:../types",
+        "crossrm": "^1.0.0"
+    },
+    "dependencies": {
+        "@cubedcommunity/nbt": "file:../nbt"
+    }
+}
