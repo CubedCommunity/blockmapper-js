@@ -1,0 +1,13 @@
+{
+    "blocks": {
+        "{namespace:biome}": {
+            "{namespace:block}": {
+                "block": "{namespace:block}",
+                "biome": "{namespace:biome}"
+            }
+        },
+        "*": {
+            "{namespace:block}": "{namespace:block}"
+        }
+    }
+}

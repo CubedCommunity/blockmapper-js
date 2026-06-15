@@ -1,0 +1,13 @@
+{
+    "blocks": {
+        "minecraft:flower_forest": {
+            "minecraft:petrified_oak_slab[type=bottom,waterlogged=false]": {
+                "block": "cubed:pink_slab",
+                "biome": "minecraft:plains"
+            }
+        },
+        "*": {
+            "minecraft:note_block[instrument=basedrum,note=24,powered=false]": "cubed:green_plaster"
+        }
+    }
+}

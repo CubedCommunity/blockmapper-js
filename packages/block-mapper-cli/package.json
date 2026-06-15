@@ -1,0 +1,50 @@
+{
+    "name": "@cubedcommunity/block-mapper-cli",
+    "version": "0.0.1",
+    "description": "Utility to map blocks to other blocks in schematics and region files",
+    "license": "MIT",
+    "author": {
+        "name": "Lyra Ghostiyra"
+    },
+    "main": "./src/main.ts",
+    "files": [
+        "/dist"
+    ],
+    "scripts": {
+        "build": "crossrm ./dist && tsc",
+        "package": "crossrm ./build && pkg --compress GZip ."
+    },
+    "dependencies": {
+        "@commander-js/extra-typings": "^13.1.0",
+        "@cubedcommunity/anvil": "file:../anvil",
+        "@cubedcommunity/mapper": "file:../mapper",
+        "@cubedcommunity/schematic": "file:../schematic",
+        "chalk": "^4.1.2",
+        "cli-progress": "^3.12.0",
+        "commander": "^13.1.0",
+        "strip-ansi": "^6.0.1"
+    },
+    "devDependencies": {
+        "@cubedcommunity/chunk": "file:../chunk",
+        "@cubedcommunity/types": "file:../types",
+        "@types/cli-progress": "^3.11.6",
+        "@yao-pkg/pkg": "^6.14.1",
+        "crossrm": "^1.0.0"
+    },
+    "pkg": {
+        "outputPath": "build",
+        "targets": [
+            "node18-linux-x64",
+            "node18-macos-x64",
+            "node18-win-x64"
+        ],
+        "scripts": [
+            "node_modules/@cubedcommunity/anvil/dist/**/*.js",
+            "node_modules/@cubedcommunity/chunk/dist/**/*.js"
+        ],
+        "assets": [
+            "dist/**/*.json",
+            "minecraft-data/**/*.json"
+        ]
+    }
+}
