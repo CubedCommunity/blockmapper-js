@@ -1,0 +1,120 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://cubed.community/mapping.schema.json",
+    "title": "JSON schema for Cubed Mapping files",
+    "type": "object",
+    "definitions": {
+        "blockGroup": {
+            "type": "object",
+            "patternProperties": {
+                "^[a-z0-9._-]+:[a-z0-9._-]+(\\[([a-z0-9._-]+=[a-z0-9._-]+)(,[a-z0-9._-]+=[a-z0-9._-]+)*\\])?$": {
+                    "description": "ID string (with optional blockstates) or object specifying the replacement block for the specified block.",
+                    "type": ["string", "object"],
+                    "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+(\\[([a-z0-9._-]+=[a-z0-9._-]+)(,[a-z0-9._-]+=[a-z0-9._-]+)*\\])?$",
+                    "properties": {
+                        "block": {
+                            "description": "Replacement block ID, with optional blockstates.",
+                            "type": "string",
+                            "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+(\\[([a-z0-9._-]+=[a-z0-9._-]+)(,[a-z0-9._-]+=[a-z0-9._-]+)*\\])?$"
+                        },
+                        "biome": {
+                            "description": "(optional) ID specifying the replacement biome",
+                            "type": "string",
+                            "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$"
+                        },
+                        "keepStates": {
+                            "description": "Indicates whether source blockstates should be preserved",
+                            "type": "boolean"
+                        }
+                    },
+                    "required": ["block"],
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "properties": {
+        "$schema": {
+            "$ref": "https://json-schema.org/draft/2020-12/schema#/properties/$schema"
+        },
+        "blocks": {
+            "type": "object",
+            "properties": {
+                "*": {
+                    "description": "A map of existing blocks to replace when not matched to a specific biome.",
+                    "$ref": "#/definitions/blockGroup"
+                }
+            },
+            "patternProperties": {
+                "^[a-z0-9._-]+:[a-z0-9._-]+$": {
+                    "description": "A map of existing blocks to replace in the specified biome.",
+                    "$ref": "#/definitions/blockGroup"
+                }
+            },
+            "additionalProperties": false
+        },
+        "itemFrames": {
+            "description": "A map of existing item frame items to replace.",
+            "type": "object",
+            "patternProperties": {
+                "^[a-z0-9._-]+:[a-z0-9._-]+(\\[([a-z0-9._-]+=[a-z0-9._-]+)(,[a-z0-9._-]+=[a-z0-9._-]+)*\\])?$": {
+                    "description": "A list of objects specifying matches and replacements when replacing the item.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "match": {
+                                "description": "Data to match the existing item against.",
+                                "type": "object",
+                                "properties": {
+                                    "nbt": {
+                                        "description": "NBT data to match against. Only works for versions below 1.20.5",
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "description": "NBT path and value to match. ex: \"display.Name\": \"Item Name\"",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "components": {
+                                        "description": "Item components to match against. Only works for versions 1.20.5 and up.",
+                                        "type": "object",
+                                        "additionalProperties": {
+                                            "description": "Item component names and values.",
+                                            "type": "string"
+                                        }
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "replace": {
+                                "description": "ID string or object specifying replacement item and data.",
+                                "type": ["string", "object"],
+                                "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$",
+                                "properties": {
+                                    "item": {
+                                        "description": "Replacement item ID",
+                                        "type": "string",
+                                        "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$"
+                                    },
+                                    "data": {
+                                        "description": "Data to add/replace with the replacement item. Does not convert between nbt and components.",
+                                        "type": "object"
+                                    },
+                                    "replaceData": {
+                                        "description": "Whether to replace existing data instead of merging it.",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": ["item"]
+                            }
+                        },
+                        "required": ["replace"],
+                        "additionalProperties": false
+                    }
+                }
+            }
+        }
+    },
+    "additionalProperties": false
+}

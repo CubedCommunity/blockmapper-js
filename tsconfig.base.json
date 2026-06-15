@@ -1,0 +1,27 @@
+{
+    "extends": "@tsconfig/node20/tsconfig.json",
+    "compilerOptions": {
+        "allowUnusedLabels": false,
+        "allowUnreachableCode": false,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "forceConsistentCasingInFileNames": true,
+        "declaration": true,
+        "sourceMap": false,
+        "resolveJsonModule": true,
+        "types": ["node"],
+        "paths": {
+            "@cubedcommunity/anvil": ["./packages/anvil/src/*"],
+            "@cubedcommunity/chunk": ["./packages/chunk/src/*"],
+            "@cubedcommunity/mapper": ["./packages/mapper/src/*"],
+            "@cubedcommunity/mc-data": ["./packages/mc-data/src/*"],
+            "@cubedcommunity/mc-data-anvil": ["./packages/mc-data-anvil/src/*"],
+            "@cubedcommunity/nbt": ["./packages/nbt/src/*"],
+            "@cubedcommunity/schematic": ["./packages/schematic/src/*"],
+            "@cubedcommunity/types": ["./packages/types/*"],
+        }
+    },
+    "exclude": ["**/node_modules/*", "**/dist/*", "**/minecraft-data/*"]
+}
