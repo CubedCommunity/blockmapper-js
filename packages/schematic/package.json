@@ -1,0 +1,20 @@
+{
+    "name": "@cubedcommunity/schematic",
+    "version": "1.0.0",
+    "description": "Read, write and manipulate minecraft schematics",
+    "main": "./src/index.ts",
+    "files": [
+        "/dist"
+    ],
+    "scripts": {
+        "build": "crossrm ./dist && tsc"
+    },
+    "dependencies": {
+        "@cubedcommunity/nbt": "file:../nbt",
+        "prismarine-nbt": "^2.5.0"
+    },
+    "devDependencies": {
+        "@cubedcommunity/types": "file:../types",
+        "crossrm": "^1.0.0"
+    }
+}
