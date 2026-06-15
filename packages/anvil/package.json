@@ -1,0 +1,22 @@
+{
+    "name": "@cubedcommunity/anvil",
+    "version": "1.0.0",
+    "description": "Anvil storage provider",
+    "main": "./src/index.ts",
+    "files": [
+        "/dist"
+    ],
+    "scripts": {
+        "build": "crossrm ./dist && tsc"
+    },
+    "dependencies": {
+        "@cubedcommunity/chunk": "file:../chunk",
+        "@cubedcommunity/mc-data-anvil": "file:../mc-data-anvil",
+        "@cubedcommunity/nbt": "file:../nbt",
+        "prismarine-nbt": "^2.5.0"
+    },
+    "devDependencies": {
+        "@cubedcommunity/types": "file:../types",
+        "crossrm": "^1.0.0"
+    }
+}
