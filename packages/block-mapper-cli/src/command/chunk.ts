@@ -15,7 +15,7 @@ chunkCommand
     .argument('<mappingsFile>', 'mappings file')
     .argument('<x>', 'chunk x coordinate', parseIntValue)
     .argument('<z>', 'chunk z coordinate', parseIntValue)
-    .option('-b, --backup', 'create backup of region file before saving')
+    .option('-f, --force', 'save region file without creating backup')
     .action(async (version, regionPath, mappingsFile, x, z, options) => {
         chunkCommand.showHelpAfterError(false);
 
@@ -45,7 +45,7 @@ chunkCommand
                 return;
             }
 
-            if (options.backup) {
+            if (!options.force) {
                 console.log('Creating backup of region file');
                 const filename = anvil.getRegionFileName(x, z);
                 await copyFile(filename, filename + '.bak');
