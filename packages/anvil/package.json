@@ -2,7 +2,8 @@
     "name": "@cubedcommunity/anvil",
     "version": "1.0.0",
     "description": "Anvil storage provider",
-    "main": "./src/index.ts",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "files": [
         "/dist"
     ],

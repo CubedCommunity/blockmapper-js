@@ -2,7 +2,8 @@
     "name": "@cubedcommunity/mc-data-anvil",
     "version": "3.65.0",
     "description": "Provides minecraft data needed by @cubedcommunity packages.",
-    "main": "./src/index.ts",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "files": [
         "/dist"
     ],

@@ -2,7 +2,8 @@
     "name": "@cubedcommunity/chunk",
     "version": "1.0.0",
     "description": "Chunk read/write adapter",
-    "main": "./src/index.ts",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "files": [
         "/dist"
     ],
