@@ -19,7 +19,7 @@ chunkRangeCommand
     .argument('<z1>', 'first chunk z coordinate', parseIntValue)
     .argument('<x2>', 'last chunk x coordinate', parseIntValue)
     .argument('<z2>', 'last chunk z coordinate', parseIntValue)
-    .option('-b, --backup', 'create backups of region files before saving')
+    .option('-f, --force', 'save region files without creating backups')
     .action(async (version, regionPath, mappingsFile, x1, z1, x2, z2, options) => {
         chunkRangeCommand.showHelpAfterError(false);
 
@@ -55,7 +55,7 @@ chunkRangeCommand
 
                 const chunks = await loadChunks(anvil, regionX, regionZ, chunksByRegion[key]!);
 
-                if (await processChunks(chunks, anvil, mapping, regionProgress, options.backup)) {
+                if (await processChunks(chunks, anvil, mapping, regionProgress, options.force)) {
                     modified++;
                 }
 
@@ -136,7 +136,7 @@ async function processChunks(
     anvil: Anvil,
     mapping: ParsedMapping,
     progressBar: SingleBar,
-    backup: boolean = false
+    force: boolean = false
 ): Promise<boolean>
 {
     const modified: ChunkInterface[] = [];
@@ -152,7 +152,7 @@ async function processChunks(
         return false;
     }
 
-    if (backup) {
+    if (!force) {
         const filename = anvil.getRegionFileName(modified[0]!.xPos, modified[0]!.zPos);
         await copyFile(filename, filename + '.bak');
     }

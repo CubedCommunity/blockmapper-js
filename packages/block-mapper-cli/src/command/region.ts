@@ -16,7 +16,7 @@ regionCommand
     .argument('<version>', 'minecraft version world was saved in')
     .argument('<regionFile>', 'region file (ex: ./world/region/r.0.0.mca)')
     .argument('<mappingsFile>', 'mappings file')
-    .option('-b, --backup', 'create backup of region file before saving')
+    .option('-f, --force', 'save region file without creating backup')
     .action(async (version, regionFile, mappingsFile, options) => {
         regionCommand.showHelpAfterError(false);
 
@@ -61,7 +61,7 @@ regionCommand
                 return;
             }
 
-            if (options.backup) {
+            if (!options.force) {
                 console.log('Creating backup of region file');
                 const filename = anvil.getRegionFileName(x, z);
                 await copyFile(filename, filename + '.bak');
