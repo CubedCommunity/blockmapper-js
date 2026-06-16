@@ -6,10 +6,10 @@
         "packages/*"
     ],
     "dependencies": {
-        "typescript": "^5.4.5"
+        "typescript": "^5.9.3"
     },
     "devDependencies": {
-        "@tsconfig/node20": "^20.1.4",
-        "@types/node": "^20.19.43"
+        "@tsconfig/node24": "^24.0.4",
+        "@types/node": "^24.13.2"
     }
 }
