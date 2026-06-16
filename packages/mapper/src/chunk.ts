@@ -1,6 +1,6 @@
 import type { ChunkInterface } from "@cubedcommunity/chunk";
 import type { Mapping, ParsedMapping } from "./types";
-import { getBlockMapping, parseMapping } from "./utils";
+import { getBlockMapping, getItemMapping, ITEM_FRAME_ID, parseMapping } from "./utils";
 
 export function mapChunk(chunk: ChunkInterface, mapping: Mapping | ParsedMapping): boolean
 {
@@ -32,6 +32,17 @@ export function mapChunk(chunk: ChunkInterface, mapping: Mapping | ParsedMapping
                 chunk.setBiome(pos, blockMapping.biome);
             }
             modified = true;
+        }
+    }
+
+    const entities = chunk.entities || [];
+    for (const entity of entities) {
+        if (entity.id === ITEM_FRAME_ID) {
+            const itemMapping = getItemMapping(entity, map.itemFrames);
+
+            if (itemMapping) {
+
+            }
         }
     }
 

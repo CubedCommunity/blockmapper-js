@@ -1,13 +1,20 @@
-import type { Block } from "@cubedcommunity/types";
+import type { TagObject } from "@cubedcommunity/nbt";
+import type { Block, Entity } from "@cubedcommunity/types";
 import type {
     BlockMapping,
     BlockType,
+    ItemMappingGroup,
+    ItemMatcher,
     Mapping,
     MappingGroup,
     ParsedBlockMapping,
+    ParsedItemMappingGroup,
+    ParsedItemMappingReplacement,
     ParsedMapping,
     ParsedMappingGroup,
 } from "./types";
+
+export const ITEM_FRAME_ID = 'minecraft:item_frame';
 
 const _parseCache: Record<string, Block> = {};
 
@@ -112,6 +119,23 @@ export function getBlockMapping(block: Block, mapping: ParsedMappingGroup): Pars
 }
 
 /**
+ * Get item mapping for given entity
+ */
+export function getItemMapping(entity: Entity, mapping: ParsedMapping['itemFrames']): ParsedItemMappingReplacement | undefined {
+    const item = (entity.data.Item || entity.data.item) as TagObject | undefined;
+    if (!item || !item.id) {
+        return;
+    }
+
+    const groups = mapping[item.id as string];
+    if (!groups || !groups.length) {
+        return;
+    }
+
+    return groups.find(map => map.matches(item))?.replacement;
+}
+
+/**
  * Parse mapping
  */
 export function parseMapping(mapping: Mapping | ParsedMapping): ParsedMapping {
@@ -121,7 +145,8 @@ export function parseMapping(mapping: Mapping | ParsedMapping): ParsedMapping {
 
     const result: ParsedMapping = {
         parsed: true,
-        blocks: {}
+        blocks: {},
+        itemFrames: {}
     };
 
     for (const key in mapping.blocks) {
@@ -130,6 +155,16 @@ export function parseMapping(mapping: Mapping | ParsedMapping): ParsedMapping {
             : key;
 
         result.blocks[newKey] = parseMappingGroup(mapping.blocks[key]!);
+    }
+
+    if ('itemFrames' in mapping) {
+        for (const key in mapping.itemFrames) {
+            let newKey = !key.includes(':') ? 'minecraft:' + key : key;
+
+            result.itemFrames![newKey] = (mapping.itemFrames![key]!)
+                .map(parseItemMapping)
+                .sort((a, b) => b.weight - a.weight);
+        }
     }
 
     return result;
@@ -172,4 +207,42 @@ export function parseBlockMapping(mapping: BlockMapping): ParsedBlockMapping {
     }
 
     return result;
+}
+
+export function parseItemMapping(mapping: ItemMappingGroup): ParsedItemMappingGroup {
+    const [matches, weight] = buildItemMatcher(mapping);
+    let replacement = mapping.replacement;
+
+    if (typeof replacement === 'string') {
+        replacement = {
+            item: replacement
+        };
+    } else {
+        replacement = Object.assign({}, replacement);
+    }
+
+    if (!replacement.item.includes(':')) {
+        replacement.item = 'minecraft:' + replacement.item;
+    }
+
+    return { matches, weight, replacement };
+}
+
+function buildItemMatcher(mapping: ItemMappingGroup): [ItemMatcher, number] {
+    const conditions = mapping.conditions;
+    if (!conditions) {
+        return [() => true, 0];
+    }
+
+    if ('nbt' in conditions) {
+        return [
+            itemNbtMatcher(conditions.nbt),
+            Object.keys(conditions.nbt).length
+        ];
+    }
+
+    return [
+        itemComponentsMatcher(conditions.components),
+        Object.keys(conditions.components).length
+    ];
 }
