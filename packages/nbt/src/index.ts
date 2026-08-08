@@ -91,11 +91,17 @@ export function convertFromNbt(nbt: Tags[TagType], useMaps: boolean = false): Ta
             }
             return object;
         case TagType.ByteArray:
-            return new ByteArray(...nbt.value);
+            const byteArray = new ByteArray();
+            nbt.value.forEach(item => byteArray.push(item));
+            return byteArray;
         case TagType.ShortArray:
-            return new ShortArray(...nbt.value);
+            const shortArray = new ShortArray();
+            nbt.value.forEach(item => shortArray.push(item));
+            return shortArray;
         case TagType.IntArray:
-            return new IntArray(...nbt.value);
+            const intArray = new IntArray();
+            nbt.value.forEach(item => intArray.push(item));
+            return intArray;
         case TagType.LongArray:
             return new BigInt64Array(nbt.value.map(value => value.valueOf() as bigint));
         default:
