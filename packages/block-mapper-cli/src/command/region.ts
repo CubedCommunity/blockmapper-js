@@ -63,14 +63,14 @@ regionCommand
 
             if (!options.force) {
                 console.log('Creating backup of region file');
-                const filename = anvil.getRegionFileName(x, z);
+                const filename = anvil.getRegionFileName(x * 32, z * 32);
                 await copyFile(filename, filename + '.bak');
             }
 
             console.log('Saving chunks to region file');
-            await Promise.all(
-                modified.map(chunk => anvil.save(chunk.xPos, chunk.zPos, chunk))
-            );
+            for (const chunk of modified) {
+                await anvil.save(chunk.xPos, chunk.zPos, chunk);
+            }
 
             await anvil.close();
             console.log('Done');
