@@ -12,7 +12,7 @@ export function mapChunk(chunk: ChunkInterface, mapping: Mapping | ParsedMapping
         const block = chunk.getBlock(pos);
         const biome = chunk.getBiome(pos);
 
-        let blockMapping = biome && biome in map
+        let blockMapping = biome && biome in map.blocks
             ? getBlockMapping(block, map.blocks[biome]!) || getBlockMapping(block, anyBiomeMap)
             : getBlockMapping(block, anyBiomeMap);
 

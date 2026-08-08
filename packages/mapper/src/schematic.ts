@@ -1,5 +1,5 @@
 import { Schematic } from "@cubedcommunity/schematic";
-import type { Mapping, ParsedBlockMapping, ParsedMapping } from "./types";
+import type { Mapping, ParsedMapping } from "./types";
 import { getBlockMapping, parseMapping } from "./utils";
 
 /**
@@ -19,7 +19,7 @@ export function mapSchematic(schematic: Schematic, mapping: Mapping | ParsedMapp
         const biome = schematic.getBiome(pos);
         const block = schematic.getBlock(pos)!;
 
-        let blockMapping: ParsedBlockMapping | undefined = biome && biome in map
+        let blockMapping = biome && biome in map.blocks
             ? getBlockMapping(block, map.blocks[biome]!) || getBlockMapping(block, anyBiomeMap)
             : getBlockMapping(block, anyBiomeMap);
 
