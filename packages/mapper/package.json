@@ -1,6 +1,6 @@
 {
     "name": "@cubedcommunity/mapper",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Block/biome mapper for schematics and anvil regions",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
