@@ -31,7 +31,7 @@ export function mapSchematic(schematic: Schematic, mapping: Mapping | ParsedMapp
             blockMapping = {
                 block: {
                     type: blockMapping.block.type,
-                    properties: block.properties
+                    properties: { ...block.properties }
                 },
                 biome: blockMapping.biome
             };

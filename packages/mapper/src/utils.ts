@@ -108,6 +108,10 @@ export function getBlockMapping(block: Block, mapping: ParsedMappingGroup): Pars
                 return mapping[block.type]![key];
             }
         }
+
+        if ('*' in mapping[block.type]!) {
+            return mapping[block.type]!['*'];
+        }
     }
 }
 

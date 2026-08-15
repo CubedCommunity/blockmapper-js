@@ -21,7 +21,7 @@ export function mapChunk(chunk: ChunkInterface, mapping: Mapping | ParsedMapping
                 blockMapping = {
                     block: {
                         type: blockMapping.block.type,
-                        properties: block.properties
+                        properties: { ...block.properties }
                     },
                     biome: blockMapping.biome
                 };
