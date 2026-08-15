@@ -155,6 +155,8 @@ export class Chunk implements ChunkInterface {
             return undefined;
         }
 
+        pos = this.chunkToWorldCoords(pos);
+
         return this.blockEntities.find(entity => isEqual(entity.pos, pos));
     }
 
@@ -165,11 +167,21 @@ export class Chunk implements ChunkInterface {
             return undefined;
         }
 
+        pos = this.chunkToWorldCoords(pos);
+
         return this.entities.find(entity => isEqual(entity.pos, pos));
     }
 
     getSection(pos: PosVector3): ChunkSectionInterface | undefined {
         return this.sections[(pos.y - this.minY) >> 4];
+    }
+
+    chunkToWorldCoords(pos: PosVector3): PosVector3 {
+        return {
+            x: (this.xPos * 16) + pos.x,
+            y: pos.y,
+            z: (this.zPos * 16) + pos.z
+        };
     }
 
     protected _setSections(sections: ChunkSectionOptions[]): void {
