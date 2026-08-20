@@ -57,10 +57,10 @@
   },
   {
     "id": 8,
-    "name": "nether_wastes",
+    "name": "nether",
     "category": "nether",
     "dimension": "nether",
-    "displayName": "Nether Wastes"
+    "displayName": "Nether"
   },
   {
     "id": 9,
