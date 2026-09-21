@@ -14,12 +14,12 @@ Supports Sponge/WorldEdit schematics (.schem) and minecraft structure files (.nb
     .usage('[options] -- <schematicFile> <mappingsFile>')
     .argument('<schematicFile>', 'input schematic file')
     .argument('<mappingsFile>', 'mappings file')
-    .option('-o, --output <file>', 'output schematic file (defaults to input file)')
+    .argument('<outputFile>', 'output schematic file')
     .addOption(
         new Option('-f, --format <format>', 'output schematic format (defaults to format of input)')
             .choices(['spongeV2', 'spongeV3', 'structure'])
     )
-    .action(async (inputFile, mappingsFile, options) => {
+    .action(async (inputFile, mappingsFile, outputFile, options) => {
         schematicCommand.showHelpAfterError(false);
 
         const inputPath = resolvePath(inputFile);
@@ -41,9 +41,7 @@ Supports Sponge/WorldEdit schematics (.schem) and minecraft structure files (.nb
                 return;
             }
 
-            const outputPath = options.output
-                ? resolvePath(options.output)
-                : inputPath;
+            const outputPath = resolvePath(outputFile);
 
             let [format, version] = resolveFormat(options.format);
 
