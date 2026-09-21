@@ -23,25 +23,23 @@ export function mapSchematic(schematic: Schematic, mapping: Mapping | ParsedMapp
             ? getBlockMapping(block, map.blocks[biome]!) || getBlockMapping(block, anyBiomeMap)
             : getBlockMapping(block, anyBiomeMap);
 
-        if (!blockMapping) {
-            continue;
-        }
+        if (blockMapping) {
+            if (blockMapping.keepStates) {
+                blockMapping = {
+                    block: {
+                        type: blockMapping.block.type,
+                        properties: { ...block.properties }
+                    },
+                    biome: blockMapping.biome
+                };
+            }
 
-        if (blockMapping.keepStates) {
-            blockMapping = {
-                block: {
-                    type: blockMapping.block.type,
-                    properties: { ...block.properties }
-                },
-                biome: blockMapping.biome
-            };
+            schematic.setBlock(pos, blockMapping.block);
+            if (blockMapping.biome) {
+                schematic.setBiome(pos, blockMapping.biome);
+            }
+            modified = true;
         }
-
-        schematic.setBlock(pos, blockMapping.block);
-        if (blockMapping.biome) {
-            schematic.setBiome(pos, blockMapping.biome);
-        }
-        modified = true;
     }
 
     return modified;
