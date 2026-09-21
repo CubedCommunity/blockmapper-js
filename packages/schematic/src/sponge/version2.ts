@@ -133,6 +133,7 @@ export function write(schematic: Schematic): NBT {
     }
 
     if (schematic.blocks) {
+        data.PaletteMax = nbt.int(schematic.blocks.palette.length);
         data.Palette = convertToNbt(writePalette(schematic.blocks.palette, writeBlockState));
         data.BlockData = convertToNbt(toByteArray(schematic.blocks.data));
 
@@ -148,6 +149,7 @@ export function write(schematic: Schematic): NBT {
         if (!schematic.biomes.isColumns) {
             biomeData = biomeData.slice(0, schematic.width * schematic.length);
         }
+        data.BiomePaletteMax = nbt.int(schematic.biomes.palette.length);
         data.BiomePalette = convertToNbt(writePalette(schematic.biomes.palette));
         data.BiomeData = convertToNbt(toByteArray(biomeData));
     }
