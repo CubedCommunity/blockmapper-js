@@ -87,7 +87,7 @@ export function read(tag: TagObject): Schematic {
 
     return new Schematic({
         format: {
-            type: 'structure',
+            type: 'nbt',
             dataVersion: 'DataVersion' in tag
                 ? (tag['DataVersion'] as Int).value
                 : DEFAULT_DV
@@ -109,7 +109,7 @@ export function write(schematic: Schematic): NBT {
     const blocks: List<TagType.Compound>['value']['value'] = [];
     const entities: List<TagType.Compound>['value']['value'] = [];
 
-    const isFormatEqual = schematic.format.type === 'structure';
+    const isFormatEqual = schematic.format.type === 'nbt';
 
     if (schematic.blocks) {
         schematic.blocks.palette.forEach((block) => {

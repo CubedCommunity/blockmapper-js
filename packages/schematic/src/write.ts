@@ -4,7 +4,7 @@ import { gzip } from "zlib";
 import { Schematic } from "./schematic";
 import { write as writeSpongeV2 } from "./sponge/version2";
 import { write as writeSpongeV3 } from "./sponge/version3";
-import { write as writeStructure } from "./structure";
+import { write as writeNbtStructure } from "./structure";
 import type { SchematicType } from "./types";
 
 const gzipPromise = promisify(gzip);
@@ -24,6 +24,7 @@ export async function writeSchematic(
 
 function _write(schematic: Schematic, format?: SchematicType, version?: number): NBT {
     format = format || schematic.format.type;
+    version = version || schematic.format.version;
 
     switch (format) {
         case "sponge":
@@ -48,8 +49,8 @@ function _write(schematic: Schematic, format?: SchematicType, version?: number):
                 default:
                     throw new Error('Unsupported Sponge schematic version.');
             }
-        case 'structure':
-            return writeStructure(schematic);
+        case 'nbt':
+            return writeNbtStructure(schematic);
         case 'mcedit':
             throw new Error('MCEdit schematic format is not supported for writing.');
         default:

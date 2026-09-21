@@ -27,4 +27,4 @@ export interface BiomeData {
     isColumns: boolean;
 }
 
-export type SchematicType = 'sponge' | 'structure' | 'mcedit';
+export type SchematicType = 'sponge' | 'nbt' | 'mcedit';

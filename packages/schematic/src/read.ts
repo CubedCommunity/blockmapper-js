@@ -4,7 +4,7 @@ import { read as readMCEdit } from "./mcedit";
 import { Schematic } from "./schematic";
 import { read as readSpongeV2 } from "./sponge/version2";
 import { read as readSpongeV3 } from "./sponge/version3";
-import { read as readStructure } from "./structure";
+import { read as readNbtStructure } from "./structure";
 import type { SchematicType } from "./types";
 
 /**
@@ -29,7 +29,7 @@ export async function readSchematic(data: Buffer | NBT): Promise<Schematic> {
         type = "sponge";
     }
     else if ("blocks" in tag) {
-        type = "structure";
+        type = "nbt";
     }
 
     switch (type) {
@@ -43,8 +43,8 @@ export async function readSchematic(data: Buffer | NBT): Promise<Schematic> {
                 default:
                     throw new Error('Unsupported Sponge schematic version.');
             }
-        case 'structure':
-            return readStructure(tag);
+        case 'nbt':
+            return readNbtStructure(tag);
         case 'mcedit':
             return readMCEdit(tag);
         default:

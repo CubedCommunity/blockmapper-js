@@ -65,7 +65,7 @@ function resolveFormat(format: FormatType): [SchematicType | undefined, number |
         case "spongeV3":
             return ['sponge', 3];
         case 'structure':
-            return ['structure', undefined];
+            return ['nbt', undefined];
     }
 
     return [undefined, undefined];
