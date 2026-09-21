@@ -22,7 +22,7 @@ const program = new Command();
 
 program.name('block-mapper')
     .description(cyan("Cubed Block Mapper CLI"))
-    .version("0.0.1")
+    .version("0.0.4")
     .showHelpAfterError()
     .configureOutput({
         getOutHasColors: () => !!supportsColor,

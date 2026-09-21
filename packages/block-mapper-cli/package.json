@@ -1,6 +1,6 @@
 {
     "name": "@cubedcommunity/block-mapper-cli",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "description": "Utility to map blocks to other blocks in schematics and region files",
     "license": "MIT",
     "author": {
