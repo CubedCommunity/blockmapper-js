@@ -17,7 +17,7 @@ Supports Sponge/WorldEdit schematics (.schem) and minecraft structure files (.nb
     .argument('<outputFile>', 'output schematic file')
     .addOption(
         new Option('-f, --format <format>', 'output schematic format (defaults to format of input)')
-            .choices(['spongeV2', 'spongeV3', 'structure'])
+            .choices(['spongeV2', 'spongeV3', 'nbt', 'structure'])
     )
     .action(async (inputFile, mappingsFile, outputFile, options) => {
         schematicCommand.showHelpAfterError(false);
@@ -64,6 +64,7 @@ function resolveFormat(format: FormatType): [SchematicType | undefined, number |
             return ['sponge', 2];
         case "spongeV3":
             return ['sponge', 3];
+        case 'nbt':
         case 'structure':
             return ['nbt', undefined];
     }
@@ -71,4 +72,4 @@ function resolveFormat(format: FormatType): [SchematicType | undefined, number |
     return [undefined, undefined];
 }
 
-type FormatType = "spongeV2" | "spongeV3" | "structure" | undefined;
+type FormatType = "spongeV2" | "spongeV3" | "nbt" | "structure" | undefined;
