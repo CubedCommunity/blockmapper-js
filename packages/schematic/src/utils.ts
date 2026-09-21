@@ -103,23 +103,18 @@ export function writeBlockState(value: Block): string {
  */
 export function fromByteArray(data: ByteArray): number[] {
     const result: number[] = [];
-    let i = 0;
+    let index = 0;
 
-    while (i < data.length) {
-        let value = 0;
-        let varintLength = 0;
-
-        while (true) {
-            value |= (data[i]! & 127) << (varintLength++ * 7);
-            if (varintLength > 5) {
-                throw new Error('VarInt too big');
-            }
-            if ((data[i++]! & 128) !== 128) {
-                break;
-            }
+    while (index < data.length) {
+        let byte = data[index++]!;
+        let value = byte & 127;
+        for (let shift = 7; (byte & 128) != 0; shift +=7) {
+            byte = data[index++]!;
+            value |= (byte & 127) << shift;
         }
         result.push(value);
     }
+
     return result;
 }
 
