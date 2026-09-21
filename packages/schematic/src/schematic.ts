@@ -16,6 +16,9 @@ export class Schematic implements Iterable<PosVector3> {
     biomes?: BiomeData;
     entities?: Entity[];
 
+    private _blockCounts: Map<number, number> = new Map();
+    private _biomeCounts: Map<number, number> = new Map();
+
     constructor (options: SchematicOptions) {
         this.format = options.format;
         this.width = options.width;
@@ -25,6 +28,9 @@ export class Schematic implements Iterable<PosVector3> {
         this.blocks = options.blocks;
         this.biomes = options.biomes;
         this.entities = options.entities;
+
+        this._readBlockCounts();
+        this._readBiomeCounts();
     }
 
     /**
@@ -76,11 +82,14 @@ export class Schematic implements Iterable<PosVector3> {
         let id = this.blocks.palette.findIndex(item => isBlockEqual(item, block));
 
         // check if all instances of existing block would be removed once new block is set
-        if (this.blocks.data.filter(item => item === oldId).length === 1) {
+        if (this._blockCounts.get(oldId) === 1) {
             if (id === -1) {
                 // replace old block with new
                 this.blocks.palette[oldId] = block;
             } else {
+                this._blockCounts.delete(oldId);
+                this._blockCounts.set(id, (this._blockCounts.get(id) || 0) + 1);
+
                 this.blocks.data[idx] = id;
                 // remove old id and shift palette down, adjusting ids in data array
                 this.blocks.palette.splice(oldId, 1);
@@ -94,6 +103,7 @@ export class Schematic implements Iterable<PosVector3> {
             if (id === -1) {
                 id = this.blocks.palette.length;
             }
+            this._blockCounts.set(id, (this._blockCounts.get(id) || 0) + 1);
             this.blocks.palette[id] = block;
             this.blocks.data[idx] = id;
         }
@@ -140,11 +150,14 @@ export class Schematic implements Iterable<PosVector3> {
         let id = this.biomes.palette.findIndex(item => item === biome);
 
         // check if all instances of existing biome would be removed once new biome is set
-        if (this.biomes.data.filter(item => item === oldId).length === 1) {
+        if (this._biomeCounts.get(oldId) === 1) {
             if (id === -1) {
                 // replace old biome with new
                 this.biomes.palette[oldId] = biome;
             } else {
+                this._biomeCounts.delete(oldId);
+                this._biomeCounts.set(id, (this._biomeCounts.get(id) || 0) + 1);
+
                 this.biomes.data[idx] = id;
                 // remove old id and shift palette down, adjusting ids in data array
                 this.biomes.palette.splice(oldId, 1);
@@ -160,6 +173,7 @@ export class Schematic implements Iterable<PosVector3> {
             }
             this.biomes.palette[id] = biome;
             this.biomes.data[idx] = id;
+            this._biomeCounts.set(id, (this._biomeCounts.get(id) || 0) + 1);
         }
     }
 
@@ -212,6 +226,26 @@ export class Schematic implements Iterable<PosVector3> {
 
     private _getIndex(pos: PosVector3): number {
         return (pos.y * this.length + pos.z) * this.width + pos.x;
+    }
+
+    private _readBlockCounts(): void {
+        if (!this.blocks)
+            return;
+
+        this.blocks.data.forEach(id => {
+            const count = this._blockCounts.get(id) || 0;
+            this._blockCounts.set(id, count + 1);
+        });
+    }
+
+    private _readBiomeCounts(): void {
+        if (!this.biomes)
+            return;
+
+        this.biomes.data.forEach(id => {
+            const count = this._biomeCounts.get(id) || 0;
+            this._biomeCounts.set(id, count + 1);
+        });
     }
 
     [Symbol.iterator](): Iterator<PosVector3> {
