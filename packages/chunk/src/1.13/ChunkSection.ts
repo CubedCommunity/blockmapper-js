@@ -40,7 +40,7 @@ export class ChunkSection implements ChunkSectionInterface {
         let id = this.blocks.palette.findIndex(item => isBlockEqual(item, block));
 
         // check if all instances of old block would be removed
-        if (this.blocks.data.filter(item => item === oldId).length === 1) {
+        if (!this._arrayHasMultiple(this.blocks.data, oldId)) {
             if (id === -1) {
                 // replace old block with new
                 this.blocks.palette[oldId] = block;
@@ -103,6 +103,21 @@ export class ChunkSection implements ChunkSectionInterface {
         }
 
         return this.blocks.data.filter(state => state !== id).length === 0;
+    }
+
+    private _arrayHasMultiple(data: any[], value: any): boolean {
+        let found = 0;
+
+        for (let i = 0; i < data.length; i++) {
+            if (data[i] === value) {
+                found++;
+                if (found > 1) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     [Symbol.iterator](): Iterator<PosVector3> {

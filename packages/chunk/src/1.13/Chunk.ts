@@ -97,7 +97,7 @@ export class Chunk implements ChunkInterface {
         let id = this.biomes.palette.findIndex(item => item === biome);
 
         // check if all instances of current biome would be removed once new biome is set
-        if (this.biomes.data.filter(item => item === oldId).length === 1) {
+        if (!this._arrayHasMultiple(this.biomes.data, oldId)) {
             if (id === -1) {
                 // replace old biome with new
                 this.biomes.palette[oldId] = biome;
@@ -203,6 +203,21 @@ export class Chunk implements ChunkInterface {
 
     protected _getBiomeIndex(pos: PosVector3): number {
         return (pos.z * 16) | pos.x;
+    }
+
+    private _arrayHasMultiple(data: any[], value: any): boolean {
+        let found = 0;
+
+        for (let i = 0; i < data.length; i++) {
+            if (data[i] === value) {
+                found++;
+                if (found > 1) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     [Symbol.iterator](): Iterator<PosVector3> {
