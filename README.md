@@ -8,6 +8,8 @@ Open a terminal / command prompt and run the program without arguments for help 
 
 The program is a javascript application packaged with NodeJS into a single executable.
 
+See the [Cubed block mappings repository](https://github.com/CubedCommunity/block-mappings) for converting from the Cubed 1.14 resource pack to the 1.21.1 CubedMod.
+
 ## Development
 
 This repo contains all packages built for the block mapper project.
