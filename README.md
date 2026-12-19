@@ -1,4 +1,14 @@
-# Cubed Block Mapper project (javascript)
+# Cubed Block Mapper project (CLI)
+
+Latest release: [v0.0.4](https://github.com/CubedCommunity/blockmapper-js/releases/tag/v0.0.4)
+
+Download the program from the assets list on the releases page.
+
+Open a terminal / command prompt and run the program without arguments for help and usage info.
+
+The program is a javascript application packaged with NodeJS into a single executable.
+
+## Development
 
 This repo contains all packages built for the block mapper project.
 
